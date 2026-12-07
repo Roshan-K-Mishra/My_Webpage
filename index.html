@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Roshan Kumar Mishra | Satellite Retrievals of Smoke, Aerosol &amp; Cloud</title>
+    <meta
+      name="description"
+      content="Roshan Kumar Mishra, PhD candidate in Atmospheric Physics at UMBC. Satellite retrievals of smoke absorption over land and aerosol-cloud properties above clouds, using radiative transfer, optimal estimation and machine learning."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="Roshan Kumar Mishra | Satellite retrievals of smoke, aerosol and cloud" />
+    <meta
+      property="og:description"
+      content="Satellite retrieval algorithms for smoke absorption (GOES-R critical reflectance) and aerosol-cloud properties (PACE OCI hyperspectral optimal estimation)."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://roshan-k-mishra.github.io/My_Webpage/assets/ms-fig9b-retrieval-maps.jpg"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2a3a'/%3E%3Ccircle cx='24' cy='26' r='9' fill='%23e08a3c'/%3E%3Cellipse cx='38' cy='42' rx='18' ry='8' fill='%23f7f3ec'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Roshan Kumar Mishra",
+        "jobTitle": "PhD Candidate, Atmospheric Physics",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Maryland, Baltimore County"
+        },
+        "knowsAbout": [
+          "Satellite remote sensing",
+          "Aerosol retrievals",
+          "Radiative transfer",
+          "Optimal estimation",
+          "Wildfire smoke"
+        ],
+        "sameAs": [
+          "https://scholar.google.com/citations?user=sHRKTrQAAAAJ"
+        ]
+      }
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ============ NAV ============ -->
+    <header class="nav" id="nav">
+      <div class="nav-inner">
+        <a class="nav-brand" href="#top">Roshan Kumar Mishra</a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
+          <span class="sr-only">Menu</span>
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+        </button>
+        <nav class="nav-links" id="nav-links" aria-label="Primary">
+          <a href="#land">Smoke over land</a>
+          <a href="#clouds">Above clouds</a>
+          <a href="#toolkit">Toolkit</a>
+          <a href="#path">Background</a>
+          <a href="#publications">Publications</a>
+          <a class="nav-cta" href="./assets/CV_Resume_Original.pdf" target="_blank" rel="noreferrer">CV</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ============ INTRO ============ -->
+      <section class="intro" id="top">
+        <div class="wrap intro-grid">
+          <div class="intro-copy">
+            <p class="eyebrow">PhD candidate · Atmospheric Physics · UMBC</p>
+            <h1>Roshan Kumar Mishra</h1>
+            <p class="intro-lead">
+              I develop satellite retrieval algorithms that quantify wildfire
+              smoke absorption over land; cloud and above-cloud smoke
+              properties over ocean. I attach an uncertainty to every
+              retrieval.
+            </p>
+            <p class="intro-text">
+              My PhD at the University of Maryland, Baltimore County works with
+              NASA Goddard scientists on two problems: retrieving smoke
+              single scattering albedo (SSA) every few minutes from geostationary
+              satellites, and retrieving smoke and cloud properties together
+              from hyperspectral measurements.
+            </p>
+            <div class="actions">
+              <a class="btn btn-primary" href="./assets/CV_Resume_Original.pdf" target="_blank" rel="noreferrer">Download CV</a>
+              <a class="btn" href="https://scholar.google.com/citations?hl=en&user=sHRKTrQAAAAJ" target="_blank" rel="noreferrer">Google Scholar</a>
+              <a class="btn" href="mailto:roshanmishra.phy@gmail.com">roshanmishra.phy@gmail.com</a>
+            </div>
+            <p class="metrics">
+              <span><b data-scholar="citations">262</b> citations</span>
+              <span><b data-scholar="h_index">9</b> h-index</span>
+              <span><b data-scholar="i10_index">9</b> i10-index</span>
+              <span class="metrics-note">Google Scholar, <time data-scholar="updated" datetime="2026-12-07">December 7, 2026</time></span>
+            </p>
+          </div>
+          <img
+            class="portrait"
+            src="./assets/profile-photo.jpg"
+            alt="Portrait of Roshan Kumar Mishra"
+            width="320"
+            height="320"
+          />
+        </div>
+      </section>
+
+      <!-- ============ SMOKE OVER LAND ============ -->
+      <section class="section research" id="land">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="eyebrow">Research · 1</p>
+            <h2>Smoke absorption over land with GOES-R</h2>
+            <p class="lede">
+              Smoke single scattering albedo (SSA) controls whether a plume
+              warms or cools the atmosphere, but it changes within minutes in a
+              wildfire. The <em>critical reflectance</em> (CR) method compares a
+              smoky day with a clean day at matched geometry. The point where
+              the two reflectances are equal depends on absorption, not on
+              smoke amount, and it needs no knowledge of the surface. Using the
+              GOES-R ABI at 640 nm, I retrieve SSA every 5&ndash;10 minutes at
+              3&nbsp;km resolution.
+            </p>
+            <p class="cite">
+              Mishra, Shi, Zhang, Martins, Remer &amp; Levy,
+              <i>Remote Sensing of Environment</i> 328, 114837 (2025).
+              <a href="https://doi.org/10.1016/j.rse.2025.114837" target="_blank" rel="noreferrer">DOI</a>
+              &middot;
+              <a href="./assets/CR_Paper.pdf" target="_blank" rel="noreferrer">PDF</a>
+            </p>
+          </header>
+
+          <ul class="glance" aria-label="Research 1 at a glance">
+            <li><b>5&ndash;10 min</b><span>between SSA retrievals</span></li>
+            <li><b>3 km</b><span>spatial resolution</span></li>
+            <li><b>&le; 0.01</b><span>typical SSA difference from AERONET</span></li>
+            <li><b>&lt; 2%</b><span>SSA change for a 10% error in critical reflectance</span></li>
+          </ul>
+
+          <div class="fig-row one wide">
+            <figure class="fig" data-zoom>
+              <img src="./assets/critical-reflectance-schematic.svg" alt="Schematic of the critical reflectance method: a geostationary satellite views a smoky day with a wildfire plume and a clean day at the same geometry; plotting smoky-day against clean-day reflectance, the lines for all smoke amounts cross at the critical reflectance (concept figure from the paper), from which SSA is read with a look-up table and checked against AERONET." loading="lazy" />
+              <figcaption>
+                <b>The idea.</b> GOES-R views the same scene on a smoky day and
+                on a clean day at matched geometry. In the plot from the paper,
+                the lines for every smoke amount cross at one reflectance, the
+                critical reflectance: 0.19 for absorbing smoke (SSA 0.76) and 0.53
+                for scattering smoke (SSA 0.96). SSA then follows from a look-up
+                table.
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="fig-row one medium">
+            <figure class="fig" data-zoom>
+              <img src="./assets/cr-fig3-workflow.jpg" alt="Retrieval workflow flowchart from clean-day matching through critical reflectance, look-up table, SSA retrieval and uncertainty." loading="lazy" />
+              <figcaption>
+                <b>The retrieval workflow.</b> From matching smoky and clean
+                days, through the critical-reflectance fit and the radiative
+                transfer look-up table, to SSA with an uncertainty.
+              </figcaption>
+            </figure>
+          </div>
+
+          <h3 class="sub">Validation against AERONET</h3>
+          <p class="sub-text">
+            Two of the four smoke events in the paper: Meridian DEQ in Idaho
+            and Rio Branco in the Amazon. Across all four events, retrieved SSA
+            is typically within 0.01 of AERONET, well inside AERONET&rsquo;s own
+            &plusmn;0.03 uncertainty. Each figure shows critical reflectance
+            (a), AOD (b), and retrieved SSA against AERONET with the solar and
+            scattering angles (c).
+          </p>
+
+          <div class="fig-row two">
+            <figure class="fig" data-zoom>
+              <img src="./assets/cr-fig14-meridian.jpg" alt="Meridian DEQ, 15 September 2020: critical reflectance box plots, AOD, and retrieved SSA against AERONET through the day." loading="lazy" />
+              <figcaption><b>Meridian DEQ, ID</b> &middot; 15 Sep 2020</figcaption>
+            </figure>
+            <figure class="fig" data-zoom>
+              <img src="./assets/cr-fig16-rio-branco.jpg" alt="Rio Branco, 16 September 2020: critical reflectance box plots, AOD, and retrieved SSA against AERONET during a short morning window." loading="lazy" />
+              <figcaption><b>Rio Branco, Brazil</b> &middot; 16 Sep 2020 (about one hour of data)</figcaption>
+            </figure>
+          </div>
+
+          <h3 class="sub">From points to maps</h3>
+          <p class="sub-text">
+            Because the retrieval runs on every 3&nbsp;km circle, it maps SSA
+            across a plume instead of sampling a single station. Over the
+            Bakersfield fire, 92% of retrieved SSA values lie between 0.93 and
+            0.97. A 10% error in critical reflectance changes SSA by less than
+            2%.
+          </p>
+          <div class="fig-row one">
+            <figure class="fig" data-zoom>
+              <img src="./assets/cr-fig17-plume.jpg" alt="Spatial maps of retrieved SSA over the Bakersfield fire at several times, with box plots of the retrieved values." loading="lazy" />
+              <figcaption>
+                <b>Bakersfield plume.</b> Retrieved SSA maps over the fire, with
+                the distribution of values at each time.
+              </figcaption>
+            </figure>
+          </div>
+        
+          <h3 class="sub">Conclusion</h3>
+          <p class="sub-text">
+            The critical reflectance method works from geostationary orbit.
+            GOES-R gives SSA for fast-changing smoke at 3&nbsp;km and every
+            5&ndash;10 minutes, which low-orbit sensors cannot do.
+          </p>
+          <ul class="takeaways">
+            <li>Retrieved SSA typically falls within 0.01 of AERONET, well inside AERONET&rsquo;s &plusmn;0.03 uncertainty, and stays stable for up to 7 hours of daylight in many cases.</li>
+            <li>It picks up fresh smoke arriving at Meridian DEQ at 22:36 UTC, and at Rio Branco it agrees with AERONET to better than 0.005 for the lower SSA values of South American smoke.</li>
+            <li>A &plusmn;20% error in critical reflectance changes SSA by at most 3&ndash;4%. A good retrieval needs an AOD difference above 0.4 between smoky and clean days and a solar zenith angle difference under 10&deg;; smoke layer height has little effect.</li>
+            <li>Maps over the Bakersfield fire show SSA rising along the plume while its spread narrows, a hint of smoke aging that the next steps examine.</li>
+          </ul>
+
+          <h3 class="sub">Next steps</h3>
+          <p class="sub-text">
+            The method works on single events. The next phase turns it into a
+            database and uses it to study how smoke absorption evolves. Smoke
+            events suitable for the method have already been identified from
+            AERONET records since 2018 (July to October, AOD above 0.9, and a
+            clean day within 16 days with an AOD difference above 0.6): 186 in
+            North America and 49 in the Amazon.
+          </p>
+          <ol class="next-steps three">
+            <li>
+              <h4>A smoke-absorption database</h4>
+              <p>Apply cloud, AOD and critical-reflectance statistics filters to the identified events, automate the retrieval, and validate against AERONET and field-campaign data in both regions.</p>
+            </li>
+            <li>
+              <h4>One multi-day event per region</h4>
+              <p>Follow a smoke plume over several days with HYSPLIT trajectories and lidar smoke-layer heights, and add TEMPO to look at chemical changes along the way.</p>
+            </li>
+            <li>
+              <h4>Statistics across both domains</h4>
+              <p>Compare SSA distributions by region, distance from the source, time since emission, particle size, humidity and fuel type, to see what drives changes in absorption.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ ABOVE CLOUDS ============ -->
+      <section class="section section-tint research" id="clouds">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="eyebrow">Research · 2</p>
+            <h2>Smoke above clouds, from the full spectrum</h2>
+            <p class="lede">
+              Over the Southeast Atlantic, smoke rides above a stratocumulus
+              deck. PACE OCI measures hundreds of correlated channels. My
+              framework compresses 286 channels (315&ndash;2258&nbsp;nm) into
+              six noise-weighted principal components, trains a neural network
+              to predict those scores directly, and runs optimal estimation in
+              that reduced space. It retrieves cloud effective radius (CER),
+              cloud optical thickness (COT) and above-cloud aerosol optical
+              depth (AOD) jointly, with posterior uncertainties.
+            </p>
+            <p class="cite">
+              Mishra, Zhang, Meyer, Miller, Sayer, Gao &amp; Shi. Manuscript in
+              preparation.
+            </p>
+          </header>
+
+          <ul class="glance five" aria-label="Research 2 at a glance">
+            <li><b>286 &rarr; 6</b><span>channels compressed to principal components</span></li>
+            <li><b>99.985%</b><span>of spectral variance kept</span></li>
+            <li><b>&lt; 0.4%</b><span>median information lost for CER, COT and AOD</span></li>
+            <li><b>32 / 71 / 82%</b><span>lower RMSE for CER / COT / AOD than six bands</span></li>
+            <li><b>0.94&ndash;0.96</b><span>observed spread divided by predicted uncertainty</span></li>
+          </ul>
+
+          <div class="fig-row two center r1">
+            <figure class="fig" data-zoom>
+              <img src="./assets/aerosol-cloud-schematic.png" alt="Schematic of smoke transported west from southern Africa over the South-east Atlantic Ocean above a cloud deck, showing the direct, semi-direct and indirect radiative effects, with a satellite viewing from above." loading="lazy" />
+              <figcaption>
+                <b>The setting.</b> Smoke from southern Africa is carried west
+                over the South-east Atlantic, where it lies above the cloud
+                deck. Its direct, semi-direct and indirect radiative effects
+                all depend on getting the smoke and the cloud right together.
+              </figcaption>
+            </figure>
+            <figure class="fig" data-zoom>
+              <img src="./assets/joint-retrieval-pca-workflow.png" alt="Flowchart of the principal-component-space optimal-estimation framework: simulation, PCA compression, neural-network emulator, optimal-estimation inversion and diagnostics." loading="lazy" />
+              <figcaption>
+                <b>The framework.</b> Radiative-transfer simulations, PCA
+                compression, a neural-network emulator of the PC scores, and
+                nine-start optimal-estimation inversion with diagnostics.
+              </figcaption>
+            </figure>
+          </div>
+
+          <h3 class="sub">Six principal components against six conventional bands</h3>
+          <p class="sub-text">
+            I repeated the retrieval with six discrete bands (472, 552, 655,
+            862, 1250 and 2131&nbsp;nm), holding the look-up table, network,
+            prior, optimizer and quality control identical. The principal
+            components give lower error for all three variables, most of all
+            for COT and AOD. Part of the gain is noise averaging across
+            channels, which will be smaller when real errors are correlated.
+          </p>
+
+          <div class="fig-row one">
+            <figure class="fig" data-zoom>
+              <img src="./assets/joint-retrieval-pca-performance.png" alt="Retrieved versus true CER, COT and AOD for the six-PC hyperspectral retrieval and a six-band retrieval; the six-band retrieval scatters widely for COT and AOD." loading="lazy" />
+              <figcaption>
+                <b>Noise-free test.</b> Six-PC retrieval (top) against the
+                six-band retrieval (bottom). The six-band COT and AOD lose
+                sensitivity at high values.
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>
+                Retrieval error (RMSE) on held-out simulated scenes
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Case</th>
+                  <th scope="col">Retrieval</th>
+                  <th scope="col">CER (&micro;m)</th>
+                  <th scope="col">COT</th>
+                  <th scope="col">AOD</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" rowspan="2">With noise</th>
+                  <td class="lbl">Six PCs</td>
+                  <td>1.18</td>
+                  <td>3.14</td>
+                  <td>0.0669</td>
+                </tr>
+                <tr>
+                  <td class="lbl">Six bands</td>
+                  <td>1.74</td>
+                  <td>10.98</td>
+                  <td>0.377</td>
+                </tr>
+                <tr class="total">
+                  <th scope="row" colspan="2">Reduction with six PCs</th>
+                  <td>32%</td>
+                  <td>71%</td>
+                  <td>82%</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="table-note">
+              Noise-free reductions are 19% (CER), 86% (COT) and 80% (AOD).
+              Values from Table 3 of the manuscript.
+            </p>
+          </div>
+
+          <h3 class="sub">A first look at real PACE OCI data</h3>
+          <p class="sub-text">
+            The framework applied to a PACE OCI scene over the Southeast
+            Atlantic on 22 August 2025. The retrieved CER and COT correlate
+            with the OCI cloud products at r = 0.94 and 0.96. This is an
+            illustration, not a validation.
+          </p>
+          <div class="fig-row one">
+            <figure class="fig" data-zoom>
+              <img src="./assets/ms-fig9-pace-scene.webp" alt="PACE OCI true-color image of the Southeast Atlantic scene on 22 August 2025 (a), and maps of retrieved cloud effective radius, cloud optical thickness and above-cloud aerosol optical depth for the same scene (b)." loading="lazy" />
+              <figcaption>
+                <b>PACE OCI scene, 22 Aug 2025.</b> True-color image (a) and the
+                joint retrieval of CER, COT and above-cloud AOD (b).
+              </figcaption>
+            </figure>
+          </div>
+
+          <details class="more-figs">
+            <summary>More figures: compression, emulator accuracy, uncertainty calibration</summary>
+            <div class="more-body">
+              <div class="fig-row two r2">
+            <figure class="fig" data-zoom>
+              <img src="./assets/ms-fig2-variance.png" alt="Explained variance and eigenvalue spectrum of the noise-weighted principal components." loading="lazy" />
+              <figcaption>
+                <b>Compression.</b> Six noise-weighted principal components
+                retain 99.985% of the spectral variance of the 286 channels.
+              </figcaption>
+            </figure>
+            <figure class="fig" data-zoom>
+              <img src="./assets/ms-emulator-pc-scores.webp" alt="Six scatter plots of neural-network-predicted against radiative-transfer principal-component scores for PC1 to PC6, lying on the 1:1 line with r of 0.999 to 1.000 and R squared of 0.998 to 1.000." loading="lazy" />
+              <figcaption>
+                <b>Emulator accuracy.</b> Neural-network predictions of the six
+                PC scores against the radiative-transfer values on held-out
+                scenes. R&sup2; is 0.998 or higher for every component.
+              </figcaption>
+            </figure>
+          </div>
+              <div class="fig-row one medium">
+            <figure class="fig" data-zoom>
+              <img src="./assets/ms-fig8-calibration.png" alt="Empirical standard deviation of the retrievals against mean posterior standard deviation for CER, COT and AOD, for the six-PC and six-band retrievals." loading="lazy" />
+              <figcaption>
+                <b>Calibrated uncertainty.</b> Observed spread against the
+                predicted posterior standard deviation. Median ratios are
+                0.94&ndash;0.96 for the six-PC retrieval.
+              </figcaption>
+            </figure>
+          </div>
+            </div>
+          </details>
+
+          <h3 class="sub">Conclusion</h3>
+          <p class="sub-text">
+            An optimal-estimation retrieval in principal-component space can
+            retrieve cloud and above-cloud smoke properties together from
+            hyperspectral data, with an uncertainty for every pixel. It is a
+            prototype.
+          </p>
+          <ul class="takeaways">
+            <li>Six noise-weighted principal components explain 99.985% of the variance in 286 channels, and the median information lost is below 0.4% for CER, COT and AOD.</li>
+            <li>A neural-network emulator gives the forward model and its Jacobian directly in PC space, so no wavelength-by-wavelength calculation is needed during the retrieval.</li>
+            <li>In synthetic tests with noise, six PCs cut RMSE by about 32% (CER), 71% (COT) and 82% (AOD) against a matched six-band retrieval. Part of that gain is noise averaging across channels.</li>
+            <li>The observed spread of the retrievals matches the predicted posterior uncertainty, with median ratios of 0.94&ndash;0.96 under the controlled conditions tested.</li>
+          </ul>
+
+          <aside class="note">
+            <b>Scope.</b> This is a theoretical prototype. The aerosol model,
+            vertical structure and error model are idealized, and the
+            real-scene result is an illustration, not a validation.
+          </aside>
+
+          <h3 class="sub">Next steps</h3>
+          <p class="sub-text">
+            The path from this prototype to an operational algorithm, and to
+            what it is for.
+          </p>
+          <ol class="next-steps">
+            <li>
+              <h4>Realistic uncertainties</h4>
+              <p>Include spectrally correlated errors and emulator error in the measurement covariance, use realistic OCI spectral response functions, and re-examine how many principal components to keep.</p>
+            </li>
+            <li>
+              <h4>Broader scenes</h4>
+              <p>Expand the look-up table to variable aerosol optical properties and aerosol&ndash;cloud vertical configurations, and treat atmospheric absorption and cloud heterogeneity better.</p>
+            </li>
+            <li>
+              <h4>A richer state vector</h4>
+              <p>Add aerosol layer height, single scattering albedo or fine-mode fraction, and use the posterior covariance and degrees of freedom to test whether OCI can constrain them.</p>
+            </li>
+            <li>
+              <h4>Independent validation</h4>
+              <p>Compare the retrievals with independent aerosol and cloud observations before making any quantitative claim.</p>
+            </li>
+            <li>
+              <h4>Direct smoke radiative effect</h4>
+              <p>Use the joint smoke and cloud retrievals to quantify the direct radiative effect of smoke above clouds.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ TOOLKIT ============ -->
+      <section class="section" id="toolkit">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="eyebrow">Toolkit</p>
+            <h2>What I bring to a team</h2>
+          </header>
+          <div class="toolkit">
+            <article>
+              <h3>Retrieval theory</h3>
+              <p>Optimal estimation, posterior covariance, averaging kernels, degrees of freedom and information content.</p>
+            </article>
+            <article>
+              <h3>Radiative transfer</h3>
+              <p>libRadtran with DISORT; Mie theory for smoke and cloud optics; custom smoke models and look-up tables.</p>
+            </article>
+            <article>
+              <h3>Machine learning</h3>
+              <p>PCA, neural-network forward models, automatic differentiation for Jacobians, multi-start L-BFGS inversion.</p>
+            </article>
+            <article>
+              <h3>Satellite &amp; ground data</h3>
+              <p>GOES-R ABI, PACE OCI, MODIS, TEMPO, MERRA-2 and AERONET.</p>
+            </article>
+            <article>
+              <h3>High-performance computing</h3>
+              <p>Radiative-transfer simulations, look-up tables and retrieval code run on high-performance computing facilities, driven by Python workflows.</p>
+            </article>
+            <article>
+              <h3>Amazon Web Services (AWS) cloud</h3>
+              <p>Cloud workflows on AWS to process large satellite archives such as GOES-R ABI and PACE OCI.</p>
+            </article>
+            <article>
+              <h3>Communication &amp; service</h3>
+              <p>Oral talk at AGU 2024; research presentations at multiple GESTAR seminars; organizer of UMBC&rsquo;s Earth Day Symposium (2022, 2024, 2025); reviewer for <i>Remote Sensing of Environment</i> and <i>Scientific Reports</i>.</p>
+            </article>
+            <article>
+              <h3>Mentoring</h3>
+              <p>Guided bachelor&rsquo;s and master&rsquo;s students in methods, analysis and thesis writing; former secondary-school science teacher.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ BACKGROUND ============ -->
+      <section class="section section-tint" id="path">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="eyebrow">Background</p>
+            <h2>From space weather to smoke</h2>
+          </header>
+
+          <div class="path-grid">
+            <ol class="timeline">
+              <li>
+                <time>2021 &ndash; 2027 (expected)</time>
+                <h3>PhD, Atmospheric Physics · UMBC</h3>
+                <p>
+                  <i>Retrieving Aerosol Absorption of Rapidly-Evolving Smoke
+                  using Critical Reflectance Methods with Geostationary
+                  Observations.</i> Advisors: Prof. Zhibo Zhang and Dr. Yingxi
+                  Shi (NASA GSFC). Research Assistant, GESTAR II Graduate
+                  Fellow 2025&ndash;2026.
+                </p>
+              </li>
+              <li>
+                <time>2021 &ndash; 2023</time>
+                <h3>MS, Atmospheric Physics · UMBC</h3>
+                <p>Master&rsquo;s degree in Atmospheric Physics, completed alongside the PhD.</p>
+              </li>
+              <li>
+                <time>2019 &ndash; 2021</time>
+                <h3>Research Assistant · St. Xavier&rsquo;s College, Kathmandu</h3>
+                <p>Extreme space-weather events and their effect on ionospheric total electron content and cosmic rays, using wavelet analysis.</p>
+              </li>
+              <li>
+                <time>2016 &ndash; 2019</time>
+                <h3>M.Sc. Physics · St. Xavier&rsquo;s College, Nepal</h3>
+                <p>Thesis on solar-wind parameters and total electron content during the intense geomagnetic storms of 2015.</p>
+              </li>
+              <li>
+                <time>2011 &ndash; 2015</time>
+                <h3>B.Sc. Physics · Prithivi Narayan Campus, Pokhara</h3>
+                <p>Also taught secondary-school science, 2013&ndash;2016.</p>
+              </li>
+            </ol>
+
+            <div class="path-side">
+              <div class="side-card">
+                <h3>Recognition</h3>
+                <ul>
+                  <li><b>GESTAR II Graduate Student Fellowship</b>, 2025&ndash;2026</li>
+                  <li>Fr. Marshall D. Moran, S.J., Memorial Award for Excellence in Academics, 2019</li>
+                  <li>NAST M.Sc. Thesis Grant and UGC Masters Research Support Grant, 2018</li>
+                  <li>Fathers Locke &amp; Stiller Research Award, 2017</li>
+                </ul>
+              </div>
+              <div class="side-card">
+                <h3>Talks &amp; schools</h3>
+                <ul>
+                  <li><b>NASA Annual Research Theme Meeting</b> · May 26&ndash;29, 2026 · St. Petersburg, FL · lightning talk and poster · smoke over cloud</li>
+                  <li><b>AGU 2024</b> · oral · critical reflectance with GEO satellites</li>
+                  <li><b>AGU 2023, 2022</b> · posters on smoke absorption retrieval</li>
+                  <li>APOLO-2022 (polarimetric observations) · PACE Mission Summer School 2022</li>
+                </ul>
+              </div>
+              <div class="side-card">
+                <h3>Before smoke: space weather</h3>
+                <p>
+                  More than fifteen papers on geomagnetic storms, ionospheric TEC,
+                  Forbush decreases and seismic signals. It&rsquo;s where I learned
+                  to pull small signals from noisy time series, the same instinct
+                  behind retrieving absorption from a satellite&rsquo;s
+                  reflectance.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PUBLICATIONS ============ -->
+      <section class="section" id="publications">
+        <div class="wrap">
+          <header class="section-head pubs-head">
+            <div>
+              <p class="eyebrow">Publications</p>
+              <h2>Selected work</h2>
+            </div>
+            <div class="seg" role="radiogroup" aria-label="Filter publications">
+              <input type="radio" name="pubfilter" id="pf-all" value="all" checked />
+              <label for="pf-all">All</label>
+              <input type="radio" name="pubfilter" id="pf-atm" value="atmos" />
+              <label for="pf-atm">Aerosol &amp; remote sensing</label>
+              <input type="radio" name="pubfilter" id="pf-sw" value="space" />
+              <label for="pf-sw">Space weather &amp; geophysics</label>
+            </div>
+          </header>
+          <div id="publication-list" class="publication-list"></div>
+          <p class="pub-more">
+            Full list on
+            <a href="https://scholar.google.com/citations?hl=en&user=sHRKTrQAAAAJ" target="_blank" rel="noreferrer">Google Scholar</a>
+            and in the <a href="./assets/CV_Resume_Original.pdf" target="_blank" rel="noreferrer">CV</a>.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER / CONTACT ============ -->
+    <footer class="footer" id="contact">
+      <div class="wrap footer-grid">
+        <div>
+          <h2>Contact</h2>
+          <p>
+            Interested in the science, a collaboration, or an opening? I&rsquo;d
+            like to hear about it.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="mailto:roshan.mishra@umbc.edu">roshan.mishra@umbc.edu</a>
+            <a class="btn btn-on-dark" href="./assets/CV_Resume_Original.pdf" target="_blank" rel="noreferrer">Download CV</a>
+          </div>
+        </div>
+        <div>
+          <ul class="footer-links">
+            <li><a href="https://scholar.google.com/citations?hl=en&user=sHRKTrQAAAAJ" target="_blank" rel="noreferrer">Google Scholar</a></li>
+            <li><a href="https://acros.umbc.edu/" target="_blank" rel="noreferrer">UMBC / ACROS</a></li>
+            <li><a href="https://doi.org/10.1016/j.rse.2025.114837" target="_blank" rel="noreferrer">Latest paper (RSE 2025)</a></li>
+          </ul>
+          <p class="footer-addr">
+            Department of Physics<br />
+            University of Maryland, Baltimore County<br />
+            Baltimore, Maryland, USA
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- lightbox -->
+    <dialog class="lightbox" id="lightbox" aria-label="Enlarged figure">
+      <form method="dialog"><button class="lightbox-close" aria-label="Close">&times;</button></form>
+      <img alt="" id="lightbox-img" />
+      <p id="lightbox-cap"></p>
+    </dialog>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

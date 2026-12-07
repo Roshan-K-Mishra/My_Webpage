@@ -1,0 +1,60 @@
+name: Refresh Google Scholar metrics
+
+# Runs weekly (Mondays, 06:17 UTC) and can be started by hand from the Actions tab.
+# Reads the public Google Scholar profile page directly; no API key needed.
+# Google sometimes blocks requests from cloud servers. If that happens, or the
+# page layout changes, the step exits cleanly and the existing numbers stay.
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch metrics from Google Scholar
+        run: |
+          set -u
+          url="https://scholar.google.com/citations?user=sHRKTrQAAAAJ&hl=en"
+          ua="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+          ok=0
+          for attempt in 1 2 3; do
+            if curl -fsSL --max-time 30 -A "$ua" -H "Accept-Language: en-US,en;q=0.9" "$url" -o page.html; then
+              ok=1; break
+            fi
+            echo "Attempt $attempt failed."; sleep $((attempt * 20))
+          done
+          if [ "$ok" != 1 ]; then
+            echo "Could not fetch the profile (likely blocked); keeping the existing numbers."
+            exit 0
+          fi
+          # The stats table lists: citations (all, since), h-index (all, since), i10-index (all, since).
+          vals=$(grep -oP 'class="gsc_rsb_std">\K[0-9]+' page.html | tr '\n' ' ')
+          rm -f page.html
+          set -- $vals
+          if [ "$#" -ne 6 ]; then
+            echo "Unexpected page layout ($# values); keeping the existing numbers."
+            exit 0
+          fi
+          c=$1; h=$3; i=$5
+          echo "citations=$c h_index=$h i10_index=$i"
+          jq -n --argjson c "$c" --argjson h "$h" --argjson i "$i" --arg d "$(date -u +%F)" \
+            '{citations: $c, h_index: $h, i10_index: $i, updated: $d}' > data/scholar.json
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- data/scholar.json; then
+            echo "No change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/scholar.json
+          git commit -m "Update Google Scholar metrics"
+          git push

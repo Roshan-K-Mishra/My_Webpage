@@ -1,4 +1,4 @@
-/* Roshan Kumar Mishra - research portfolio. Plain, minimal script:
+/* Roshan Mishra - research portfolio. Plain, minimal script:
    mobile nav, publications list with filter, and a figure lightbox. */
 (() => {
   "use strict";
